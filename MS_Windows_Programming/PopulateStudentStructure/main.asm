@@ -10,7 +10,7 @@ include structures.inc
     filename byte "Roster.txt",0
     buffer byte MAX_CHARS_TO_READ DUP(0)
     bytesRead dword ?
-    roster Student numStudents dup(<>)
+    roster Student numStudents dup(<"Joe","male",,,,>)
 
 .code
 	main proc

@@ -16,6 +16,7 @@ include protos.inc
         push offset filename
         push offset buffer
         call ReadFromFile
+        ;invoke ReadFromFile, addr filename, addr buffer
         
 		INVOKE ExitProcess, 0
 	main endp
@@ -31,6 +32,8 @@ include protos.inc
 
         ;offset of buffer is at ebp+8
         ;offset of filename is at ebp+12
+
+        ;CreateFile returns a handle to file to be read in EAX, ReadFile needs that handle
         invoke CreateFile, [ebp+12], GENERIC_READ, DO_NOT_SHARE, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL       ;returns handle to file in EAX
         invoke ReadFile, eax, [ebp+8], MAX_CHARS_TO_READ, offset bytesRead, NULL
 
